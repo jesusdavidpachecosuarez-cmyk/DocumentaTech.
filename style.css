@@ -1,0 +1,375 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+
+/* HEADER */
+
+header {
+    background: linear-gradient(
+        135deg,
+        #0f3460,
+        #16213e
+    );
+
+    color: white;
+
+    padding: 25px 40px;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-cuadro {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    color: #0f3460;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin: 5px 0 0;
+    opacity: 0.85;
+}
+
+
+/* CONTENEDOR */
+
+main {
+    max-width: 1200px;
+
+    margin: 30px auto;
+
+    padding: 0 20px;
+}
+
+
+/* SECCIONES */
+
+section {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 3px 15px rgba(0,0,0,0.07);
+}
+
+h2 {
+    color: #0f3460;
+
+    margin-top: 0;
+
+    border-bottom: 2px solid #0f3460;
+
+    padding-bottom: 10px;
+}
+
+
+/* ESTADISTICAS */
+
+.estadisticas {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.tarjeta {
+    position: relative;
+
+    padding: 20px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+}
+
+.tarjeta span {
+    font-size: 28px;
+}
+
+.tarjeta h3 {
+    margin: 12px 0 5px;
+
+    font-size: 15px;
+
+    color: #64748b;
+}
+
+.tarjeta strong {
+    font-size: 30px;
+
+    color: #0f3460;
+}
+
+
+/* FORMULARIO */
+
+label {
+    display: block;
+
+    margin-top: 15px;
+
+    margin-bottom: 5px;
+
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color: #0f3460;
+
+    box-shadow:
+        0 0 0 3px rgba(15,52,96,0.08);
+}
+
+textarea {
+
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+
+/* BOTONES */
+
+button {
+
+    margin-top: 20px;
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #0f3460;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+
+    background: #16213e;
+
+    transform: translateY(-1px);
+}
+
+
+/* RESULTADO */
+
+.ticket {
+
+    background: #f8fafc;
+
+    border: 2px dashed #0f3460;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    line-height: 1.8;
+}
+
+.ticket strong {
+
+    color: #0f3460;
+}
+
+
+/* FILTROS */
+
+.filtros {
+
+    display: grid;
+
+    grid-template-columns: 1fr 220px;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+
+/* TABLA */
+
+.tabla-contenedor {
+
+    overflow-x: auto;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 900px;
+}
+
+th,
+td {
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding: 12px;
+
+    text-align: left;
+
+    font-size: 14px;
+}
+
+th {
+
+    background: #0f3460;
+
+    color: white;
+}
+
+tr:nth-child(even) {
+
+    background: #f8fafc;
+}
+
+tr:hover {
+
+    background: #edf4fb;
+}
+
+
+/* FOOTER */
+
+footer {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .estadisticas {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .filtros {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    header {
+
+        padding: 20px;
+    }
+
+    header h1 {
+
+        font-size: 20px;
+    }
+
+    .estadisticas {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* IMPRESION */
+
+@media print {
+
+    header,
+    footer,
+    .formulario,
+    .lista,
+    .dashboard,
+    button {
+
+        display: none !important;
+    }
+
+    .resultado {
+
+        box-shadow: none;
+
+        margin: 0;
+    }
+
+}
