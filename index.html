@@ -1,25 +1,263 @@
-<section id="historial">
-  <h3>Historial de Radicados</h3>
-  <input type="text" id="buscar" placeholder="Buscar...">
-  <select id="filtroTipo">
-    <option value="">Todos</option>
-    <option value="Entrada">Entrada</option>
-    <option value="Salida">Salida</option>
-    <option value="Interno">Interno</option>
-  </select>
-  <table>
-    <thead>
-      <tr>
-        <th>N° Radicado</th>
-        <th>Tipo</th>
-        <th>Remitente</th>
-        <th>Destinatario</th>
-        <th>Asunto</th>
-        <th>Fecha</th>
-        <th>Hora</th>
-        <th>Folios</th>
-      </tr>
-    </thead>
-    <tbody id="tablaHistorial"></tbody>
-  </table>
-</section>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocumentaTech S.A.S.</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-cuadro">DT</div>
+
+        <div>
+            <h1>DocumentaTech S.A.S.</h1>
+            <p>Sistema de Gestión y Radicación Documental</p>
+        </div>
+    </div>
+</header>
+
+
+<main>
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+        <h2>📊 Panel principal</h2>
+
+        <div class="estadisticas">
+
+            <div class="tarjeta">
+                <span>📑</span>
+                <h3>Total radicados</h3>
+                <strong id="totalRadicados">0</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>📥</span>
+                <h3>Entradas</h3>
+                <strong id="totalEntradas">0</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>📤</span>
+                <h3>Salidas</h3>
+                <strong id="totalSalidas">0</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>📂</span>
+                <h3>Internos</h3>
+                <strong id="totalInternos">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NUEVO RADICADO -->
+
+    <section class="formulario">
+
+        <h2>📝 Nuevo Radicado</h2>
+
+        <form id="formRadicado">
+
+            <label for="tipoDocumento">
+                Tipo de documento
+            </label>
+
+            <select id="tipoDocumento" required>
+
+                <option value="">
+                    Seleccione...
+                </option>
+
+                <option value="Entrada">
+                    Entrada
+                </option>
+
+                <option value="Salida">
+                    Salida
+                </option>
+
+                <option value="Interno">
+                    Interno
+                </option>
+
+            </select>
+
+
+            <label for="remitente">
+                Remitente
+            </label>
+
+            <input
+                type="text"
+                id="remitente"
+                placeholder="Nombre o entidad"
+                required
+            >
+
+
+            <label for="destinatario">
+                Destinatario
+            </label>
+
+            <input
+                type="text"
+                id="destinatario"
+                placeholder="Nombre o área"
+                required
+            >
+
+
+            <label for="asunto">
+                Asunto
+            </label>
+
+            <textarea
+                id="asunto"
+                placeholder="Describa el asunto del documento"
+                required
+            ></textarea>
+
+
+            <label for="folios">
+                Número de folios
+            </label>
+
+            <input
+                type="number"
+                id="folios"
+                min="1"
+                value="1"
+                required
+            >
+
+
+            <button type="submit">
+                📄 Generar Radicado
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- RESULTADO -->
+
+    <section
+        class="resultado"
+        id="resultado"
+        style="display:none;"
+    >
+
+        <h2>✅ Radicado generado</h2>
+
+        <div
+            class="ticket"
+            id="ticket"
+        ></div>
+
+        <button onclick="imprimirRadicado()">
+            🖨️ Imprimir comprobante
+        </button>
+
+    </section>
+
+
+    <!-- HISTORIAL -->
+
+    <section class="lista">
+
+        <h2>📑 Historial de Radicados</h2>
+
+
+        <div class="filtros">
+
+            <input
+                type="text"
+                id="buscador"
+                placeholder="🔎 Buscar por número, remitente o asunto..."
+            >
+
+
+            <select id="filtroTipo">
+
+                <option value="">
+                    Todos los tipos
+                </option>
+
+                <option value="Entrada">
+                    Entrada
+                </option>
+
+                <option value="Salida">
+                    Salida
+                </option>
+
+                <option value="Interno">
+                    Interno
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="tabla-contenedor">
+
+            <table id="tablaRadicados">
+
+                <thead>
+
+                    <tr>
+
+                        <th>N° Radicado</th>
+                        <th>Tipo</th>
+                        <th>Remitente</th>
+                        <th>Destinatario</th>
+                        <th>Asunto</th>
+                        <th>Fecha</th>
+                        <th>Folios</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="cuerpoTabla"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 DocumentaTech S.A.S.
+    </p>
+
+    <p>
+        Sistema de Gestión y Radicación Documental
+    </p>
+
+</footer>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
